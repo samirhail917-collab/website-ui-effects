@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Website UI Effects</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#120e04;color:#fff;text-align:center;overflow-x:hidden}
+#dust{position:fixed;inset:0;pointer-events:none}.wrap{position:relative;padding:56px 20px}
+h1{font-size:clamp(2.4rem,7vw,5rem);margin:0;background:linear-gradient(90deg,#ffe45c,#ff9d00,#fff3b0,#ff5ca8,#ffe45c);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+@keyframes shine{to{background-position:220% center}}
+.marquee{overflow:hidden;white-space:nowrap;border-block:1px solid #8a6a1c;padding:12px 0;margin:38px -20px;background:#1d1605}
+.marquee span{display:inline-block;padding-right:40px;font-weight:800;letter-spacing:.15em;animation:move 14s linear infinite}
+@keyframes move{to{transform:translateX(-100%)}}
+.cards{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin:34px auto;max-width:1000px}
+.card{width:260px;padding:30px;border-radius:20px;background:#211a08;border:1px solid #6e5518;transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-14px) scale(1.03);box-shadow:0 24px 45px #000a,0 0 28px #ffbf0044}.card b{font-size:2.6rem}
+#count{font-size:clamp(1.8rem,5vw,3rem);font-weight:800;color:#ffd84d;font-variant-numeric:tabular-nums}
+</style></head><body><canvas id="dust"></canvas><div class="wrap">
+<h1>Website UI Effects</h1><p>Gold dust particles, gradient text, hover lift, marquee and a live countdown. Open source MIT.</p>
+<div class="marquee"><span>✦ GOLD DUST ✦ GRADIENT TEXT ✦ HOVER LIFT ✦ MARQUEE ✦ COUNTDOWN ✦ </span><span>✦ GOLD DUST ✦ GRADIENT TEXT ✦ HOVER LIFT ✦ MARQUEE ✦ COUNTDOWN ✦ </span></div>
+<div class="cards"><article class="card"><b>✨</b><h2>Sparkle</h2><p>Hover me - I lift and glow.</p></article>
+<article class="card"><b>👑</b><h2>Royal</h2><p>Golden borders, smooth motion.</p></article>
+<article class="card"><b>🚀</b><h2>Launch</h2><p>Ready for your next page.</p></article></div>
+<h2>Launch countdown</h2><div id="count">--</div><p>Counting down to 7 days from now (demo target).</p></div>
+<script>
+const cv=document.getElementById('dust'),ctx=cv.getContext('2d');let W,H,parts=[];
+function size(){W=cv.width=innerWidth;H=cv.height=innerHeight}size();addEventListener('resize',size);
+for(let i=0;i<130;i++)parts.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2.4+.6,s:Math.random()*.55+.18,drift:Math.random()*1.4-.7,a:Math.random()*.7+.25});
+(function draw(){ctx.clearRect(0,0,W,H);parts.forEach(p=>{p.y-=p.s;p.x+=Math.sin(p.y*.02)*p.drift;if(p.y<-6){p.y=H+6;p.x=Math.random()*W}
+ ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fillStyle='rgba(255,205,70,'+p.a+')';ctx.shadowColor='#ffbf00';ctx.shadowBlur=9;ctx.fill()});requestAnimationFrame(draw)})();
+const target=Date.now()+7*24*3600*1000,el=document.getElementById('count');
+function pad(n){return String(n).padStart(2,'0')}
+setInterval(()=>{let d=Math.max(0,target-Date.now());const days=Math.floor(d/86400000);d%=86400000;
+ el.textContent=days+'d '+pad(Math.floor(d/3600000))+':'+pad(Math.floor(d/60000)%60)+':'+pad(Math.floor(d/1000)%60)},250);
+</script></body></html>
